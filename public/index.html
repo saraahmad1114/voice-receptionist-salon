@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière Locks Salon — Voice Receptionist (Demo)</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Lumière Locks Salon</h1>
+  <p class="sub">Voice / text receptionist demo · made-up salon · synthetic data only</p>
+  <p class="badge">Deterministic booking agent (not an LLM) · optional Gemini FAQ fallback runs server-side only</p>
+</header>
+
+<main>
+  <section class="card" aria-label="Chat with the receptionist">
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <div class="quick">
+      <button data-say="Book a haircut tomorrow at 2pm">Book a haircut</button>
+      <button data-say="What are your hours?">Hours</button>
+      <button data-say="How much is a manicure?">Prices</button>
+      <button data-say="I need a callback from a person">Callback</button>
+    </div>
+    <form id="chat-form">
+      <button type="button" id="mic" title="Talk (browser speech recognition)">🎙 Talk</button>
+      <input id="message" type="text" autocomplete="off" placeholder="Type, or tap Talk and speak…" aria-label="Message">
+      <button type="submit" class="primary">Send</button>
+    </form>
+    <label class="speak"><input type="checkbox" id="speak" checked> Speak replies aloud (browser voice)</label>
+    <p id="voice-note" class="note"></p>
+  </section>
+
+  <section class="card" aria-label="Owner dashboard">
+    <h2>Owner dashboard</h2>
+    <p class="note">Behind sign-in. Synthetic demo credentials: <code>owner</code> / <code>demo1234</code> (change via env before any real use).</p>
+    <form id="login-form">
+      <input id="username" type="text" value="owner" aria-label="Username" autocomplete="username">
+      <input id="password" type="password" value="demo1234" aria-label="Password" autocomplete="current-password">
+      <button type="submit" class="primary">Sign in</button>
+      <button type="button" id="refresh" hidden>Refresh</button>
+    </form>
+    <div id="dashboard"></div>
+  </section>
+</main>
+<footer><p>$0 MVP · in-memory/file store by default (Supabase schema included) · no real caller or customer details</p></footer>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"Honest $0 MVP: voice/text receptionist for a made-up salon (synthetic data only). Zero-dependency Node 24 substitute for Next.js; see README.","engines":{"node":">=24"},"name":"voice-receptionist-salon","private":true,"scripts":{"eval":"node eval/run-eval.mjs","start":"node server.js","test":"node --test"},"type":"module","version":"0.1.0"}

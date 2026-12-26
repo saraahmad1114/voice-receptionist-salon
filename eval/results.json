@@ -1,0 +1,345 @@
+{
+  "summary": {
+    "runAt": "2026-12-26T16:38:37.508Z",
+    "fixedClock": "Mon Dec 28 2026 09:00:00 GMT+0000 (Coordinated Universal Time)",
+    "cases": 30,
+    "passed": 30,
+    "passRatePct": 100,
+    "turns": 53,
+    "latencyMs": {
+      "avg": 0.68,
+      "p50": 0.17,
+      "p95": 1.33,
+      "max": 22.53
+    },
+    "turnsUnder2sPct": 100,
+    "doubleBookings": 0,
+    "costUsd": 0,
+    "note": "Local deterministic agent logic only (no speech recognition, no network, no Gemini). Latency is server-side agent handling time per turn on this machine."
+  },
+  "results": [
+    {
+      "name": "book one-shot + confirm",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Haircut on Tuesday, December 29, 2026 at 2:00 PM for Jamie Lee. Your booking reference is BK-1004.",
+      "latencies": [
+        22.53,
+        1.01
+      ]
+    },
+    {
+      "name": "book multi-turn slot filling",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Haircut on Tuesday, December 29, 2026 at 2:00 PM for Jamie Lee. Your booking reference is BK-1004.",
+      "latencies": [
+        1.98,
+        0.82,
+        0.34,
+        0.06,
+        0.28,
+        0.36
+      ]
+    },
+    {
+      "name": "decline confirmation books nothing",
+      "pass": true,
+      "failures": [],
+      "finalAction": "confirmation_declined",
+      "finalReply": "No problem — I haven't booked anything. What would you like to do instead?",
+      "latencies": [
+        0.27,
+        0.02
+      ]
+    },
+    {
+      "name": "reject past date",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_past",
+      "finalReply": "Sunday, December 27, 2026 at 2:00 PM is in the past. Please pick a future date and time. What day and time would you like instead?",
+      "latencies": [
+        0.27
+      ]
+    },
+    {
+      "name": "reject past time today",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_past",
+      "finalReply": "Monday, December 28, 2026 at 8:00 AM is in the past. Please pick a future date and time. What day and time would you like instead?",
+      "latencies": [
+        0.23
+      ]
+    },
+    {
+      "name": "reject Sunday (closed)",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_closed",
+      "finalReply": "We're closed on Sundays, so Sunday, January 3, 2027 doesn't work. We're open Monday to Saturday, 9:00 AM to 6:00 PM. What day and time would you like instead?",
+      "latencies": [
+        0.17
+      ]
+    },
+    {
+      "name": "reject service ending after close",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_outside_hours",
+      "finalReply": "That falls outside our hours (9:00 AM to 6:00 PM, and a hair coloring takes 120 minutes). Please pick a time that finishes by 6:00 PM. What day and time would you like instead?",
+      "latencies": [
+        0.08
+      ]
+    },
+    {
+      "name": "reject before opening",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_outside_hours",
+      "finalReply": "That falls outside our hours (9:00 AM to 6:00 PM, and a haircut takes 60 minutes). Please pick a time that finishes by 6:00 PM. What day and time would you like instead?",
+      "latencies": [
+        0.18
+      ]
+    },
+    {
+      "name": "reject double booking vs seed",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_double_booking",
+      "finalReply": "That time overlaps an existing booking (10:00 AM–11:00 AM on Tuesday, December 29, 2026). Please pick another time. What day and time would you like instead?",
+      "latencies": [
+        0.29
+      ]
+    },
+    {
+      "name": "adjacent slot after seed is allowed",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Haircut on Tuesday, December 29, 2026 at 11:00 AM for Sam Reed. Your booking reference is BK-1004.",
+      "latencies": [
+        0.18,
+        0.1
+      ]
+    },
+    {
+      "name": "reject unknown service",
+      "pass": true,
+      "failures": [],
+      "finalAction": "unknown_service",
+      "finalReply": "I don't recognize \"tattoo\" — we don't offer that. We offer: Haircut (60 min, $45), Hair coloring (120 min, $95), Blowout (45 min, $35), Manicure (45 min, $30), Pedicure (60 min, $40). Which would you like?",
+      "latencies": [
+        0.31
+      ]
+    },
+    {
+      "name": "FAQ hours",
+      "pass": true,
+      "failures": [],
+      "finalAction": "faq_answered",
+      "finalReply": "We're open Monday to Saturday, 9:00 AM to 6:00 PM. We're closed on Sundays. Anything else I can help with?",
+      "latencies": [
+        0.39
+      ]
+    },
+    {
+      "name": "FAQ parking",
+      "pass": true,
+      "failures": [],
+      "finalAction": "faq_answered",
+      "finalReply": "Yes — there's free parking in the lot behind the salon (demo detail). Anything else I can help with?",
+      "latencies": [
+        0.12
+      ]
+    },
+    {
+      "name": "FAQ price for a service",
+      "pass": true,
+      "failures": [],
+      "finalAction": "faq_answered",
+      "finalReply": "A haircut is $45 and takes about 60 minutes. Would you like me to book one?",
+      "latencies": [
+        0.05
+      ]
+    },
+    {
+      "name": "FAQ cancellation policy",
+      "pass": true,
+      "failures": [],
+      "finalAction": "faq_answered",
+      "finalReply": "Please cancel or reschedule at least 4 hours ahead. There's no fee in this demo; just tell me and I'll update your booking. Anything else I can help with?",
+      "latencies": [
+        0.06
+      ]
+    },
+    {
+      "name": "unknown question says I don't know + offers callback",
+      "pass": true,
+      "failures": [],
+      "finalAction": "unknown_offer_callback",
+      "finalReply": "I don't know the answer to that. Would you like me to save a callback request so a person can help? Say \"yes\" for a callback, or ask me to book, change, or cancel an appointment.",
+      "latencies": [
+        0.18
+      ]
+    },
+    {
+      "name": "unknown question then callback saved",
+      "pass": true,
+      "failures": [],
+      "finalAction": "callback_saved",
+      "finalReply": "Done — callback CB-1 is saved for Robin Park at 555-010-9999. A person will call you back during opening hours (Mon–Sat, 9 AM–6 PM).",
+      "latencies": [
+        0.09,
+        0.01,
+        0.11,
+        0.14
+      ]
+    },
+    {
+      "name": "direct callback request saved",
+      "pass": true,
+      "failures": [],
+      "finalAction": "callback_saved",
+      "finalReply": "Done — callback CB-1 is saved for Robin Park at (555) 010-9999. A person will call you back during opening hours (Mon–Sat, 9 AM–6 PM).",
+      "latencies": [
+        0.04,
+        0.04,
+        0.07
+      ]
+    },
+    {
+      "name": "cancel with confirmation",
+      "pass": true,
+      "failures": [],
+      "finalAction": "cancelled",
+      "finalReply": "Cancelled. Booking BK-1001 (Haircut on Tuesday, December 29, 2026 at 10:00 AM) is cancelled.",
+      "latencies": [
+        0.29,
+        0.11
+      ]
+    },
+    {
+      "name": "decline cancel keeps booking",
+      "pass": true,
+      "failures": [],
+      "finalAction": "confirmation_declined",
+      "finalReply": "No problem — I haven't cancelled anything. What would you like to do instead?",
+      "latencies": [
+        0.14,
+        0.01
+      ]
+    },
+    {
+      "name": "change booking with confirmation",
+      "pass": true,
+      "failures": [],
+      "finalAction": "changed",
+      "finalReply": "Changed! Booking BK-1002 is now Manicure on Wednesday, December 30, 2026 at 2:00 PM for Demo Customer B.",
+      "latencies": [
+        0.31,
+        0.11
+      ]
+    },
+    {
+      "name": "reject change into double booking",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_double_booking",
+      "finalReply": "That time overlaps an existing booking (10:00 AM–11:00 AM on Tuesday, December 29, 2026). Please pick another time. What new day and time would you like instead?",
+      "latencies": [
+        1.33
+      ]
+    },
+    {
+      "name": "cancel unknown booking reference",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booking_not_found",
+      "finalReply": "I couldn't find booking BK-9999. Please check the reference, or say \"callback\" and a person will help.",
+      "latencies": [
+        0.04
+      ]
+    },
+    {
+      "name": "availability lists free slots only",
+      "pass": true,
+      "failures": [],
+      "finalAction": "availability_listed",
+      "finalReply": "Free haircut start times on Tuesday, December 29, 2026: 9:00 AM, 11:00 AM, 11:30 AM, 12:00 PM, 2:00 PM, 2:30 PM, 3:00 PM, 3:30 PM. Tell me a time and your name and I'll book it.",
+      "latencies": [
+        1.04
+      ]
+    },
+    {
+      "name": "greeting lists capabilities",
+      "pass": true,
+      "failures": [],
+      "finalAction": "greeting",
+      "finalReply": "Hi, thanks for contacting Lumière Locks Salon (a made-up salon for this demo). I can book, change, or cancel appointments, answer questions about the salon, or save a callback request. We offer: Haircut (60 min, $45), Hair coloring (120 min, $95), Blowout (45 min, $35), Manicure (45 min, $30), Pedicure (60 min, $40). What would you like to do?",
+      "latencies": [
+        0.08
+      ]
+    },
+    {
+      "name": "book by weekday name",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Pedicure on Friday, January 1, 2027 at 3:00 PM for Jamie Lee. Your booking reference is BK-1004.",
+      "latencies": [
+        0.2,
+        0.21
+      ]
+    },
+    {
+      "name": "book by month-name date at noon",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Blowout on Thursday, December 31, 2026 at 12:00 PM for Jamie Lee. Your booking reference is BK-1004.",
+      "latencies": [
+        0.26,
+        0.11
+      ]
+    },
+    {
+      "name": "bare hour means PM in salon hours",
+      "pass": true,
+      "failures": [],
+      "finalAction": "booked",
+      "finalReply": "Booked! Manicure on Tuesday, December 29, 2026 at 4:00 PM for Jamie Lee. Your booking reference is BK-1004.",
+      "latencies": [
+        0.14,
+        0.11
+      ]
+    },
+    {
+      "name": "second confirmer cannot double-book same slot",
+      "pass": true,
+      "failures": [],
+      "finalAction": "rejected_double_booking",
+      "finalReply": "Sorry — that slot is no longer available: That time overlaps an existing booking (2:00 PM–3:00 PM on Tuesday, December 29, 2026). Please pick another time. Please tell me another day and time.",
+      "latencies": [
+        0.18,
+        0.17,
+        0.11,
+        0.09
+      ]
+    },
+    {
+      "name": "cancel by name lookup + confirmation",
+      "pass": true,
+      "failures": [],
+      "finalAction": "cancelled",
+      "finalReply": "Cancelled. Booking BK-1001 (Haircut on Tuesday, December 29, 2026 at 10:00 AM) is cancelled.",
+      "latencies": [
+        0.17,
+        0.08
+      ]
+    }
+  ]
+}
